@@ -2848,6 +2848,116 @@ h4 {
   }
 }
 
+
+/* Background F1 fly-by (top-left → bottom-right on scroll) */
+main {
+  position: relative;
+  z-index: 1;
+}
+.flyby {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flyby__car {
+  --speed: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 260px;
+  margin: -52px 0 0 -130px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  will-change: transform;
+  filter: drop-shadow(0 14px 14px rgba(21, 21, 30, 0.22));
+}
+.flyby__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.flyby__trail {
+  position: absolute;
+  right: 92%;
+  top: 18%;
+  bottom: 18%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(140px + var(--speed) * 260px);
+  opacity: calc(0.35 + var(--speed) * 0.65);
+  transition:
+    width 0.25s,
+    opacity 0.25s;
+}
+.flyby__trail i {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--trail, #e10600));
+  opacity: 0.85;
+}
+.flyby__tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 16px -8px rgba(21, 21, 30, 0.4);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 0;
+  transition: opacity 0.4s;
+  will-change: transform;
+}
+.flyby__tag small {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--gray);
+}
+.flyby__tag b {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 0.78rem;
+}
+.flyby__trail i:nth-child(2) {
+  height: 2px;
+  margin-left: 30%;
+  background: linear-gradient(90deg, transparent, rgba(21, 21, 30, 0.35));
+}
+@media (max-width: 680px) {
+  .flyby__car {
+    width: 170px;
+    margin: -34px 0 0 -85px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flyby {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Responsive                                                           */
 /* ------------------------------------------------------------------ */

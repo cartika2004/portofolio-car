@@ -18,6 +18,7 @@ import {
 } from './data'
 import { Logo, iconTitle } from './Logos'
 import ProjectArt from './ProjectArt'
+import FlyBy from './FlyBy'
 import PitPlaylist, { MusicPrompt } from './PitPlaylist'
 
 const CarScene = lazy(() => import('./CarScene'))
@@ -913,6 +914,7 @@ export default function App() {
   return (
     <>
       <Nav />
+      <FlyBy />
       <MusicPrompt />
       <main>
         <Hero />
