@@ -590,6 +590,15 @@ export default function CarScene({ progress }) {
       <group position={[0, -0.6, 0]}>
         <CarRig progress={prog} paused={!!active} speedRef={speedRef} props={<HeroProps />}>
           <group position={[-0.25, 0, 0]}>
+            <group>
+              {/* drei drops the first Html root it mounts here (React 19 unmount race), so a hidden spare goes first */}
+              <Html style={{ display: 'none' }}>
+                <span />
+              </Html>
+              {HOTSPOTS.map((s) => (
+                <Hotspot key={s.id} spot={s} active={active} setActive={setActive} visible={spots} />
+              ))}
+            </group>
             {hasModel ? (
               <Suspense fallback={<Car speedRef={speedRef} />}>
                 <ModelCar />
@@ -597,9 +606,6 @@ export default function CarScene({ progress }) {
             ) : (
               <Car speedRef={speedRef} />
             )}
-            {HOTSPOTS.map((s) => (
-              <Hotspot key={s.id} spot={s} active={active} setActive={setActive} visible={spots} />
-            ))}
           </group>
         </CarRig>
         {/* turntable disc */}

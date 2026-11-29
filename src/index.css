@@ -664,7 +664,7 @@ h4 {
 .grid-row {
   max-width: 1520px;
   margin: 0 auto;
-  padding: 2rem var(--pad) 0;
+  padding: 2rem var(--pad) 2.5rem;
 }
 .tower {
   list-style: none;
