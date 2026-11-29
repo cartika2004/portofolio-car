@@ -394,28 +394,22 @@ export function Car({ speedRef }) {
 
 export const HOTSPOTS = [
   {
-    id: 'sensor',
-    pos: [0.3, 0.62, 0.72],
-    title: 'Sensor node',
-    text: 'ESP32-S3 firmware reading 6 calibrated sensors on a power budget.',
-  },
-  {
-    id: 'vision',
-    pos: [0.25, 1.05, 0],
-    title: 'Onboard vision',
-    text: 'Dlib & OpenCV face recognition on Raspberry Pi.',
-  },
-  {
-    id: 'telemetry',
+    id: 'iot',
     pos: [-2.42, 1.3, 0],
-    title: 'Telemetry → pit wall',
-    text: 'React + TypeScript dashboards that turn live data into decisions.',
+    title: 'Software · Hardware · IoT',
+    text: 'React + TypeScript apps, APIs and databases, plus the ESP32 and Raspberry Pi devices that feed them.',
   },
   {
-    id: 'pcb',
+    id: 'governance',
+    pos: [0.25, 1.05, 0],
+    title: 'IT Governance',
+    text: 'Sprint Planning, UAT, MIG and UT documentation, and learning IT governance frameworks.',
+  },
+  {
+    id: 'ai',
     pos: [2.6, 0.35, 0.75],
-    title: 'Custom hardware',
-    text: 'PCBs routed in Eagle, enclosures designed in AutoCAD.',
+    title: 'Automation & AI',
+    text: 'AI-assisted coding with Claude, Claude ↔ Gaung via MCP, Gemini API and workflow automation.',
   },
 ]
 
