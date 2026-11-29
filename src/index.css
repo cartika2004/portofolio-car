@@ -590,10 +590,15 @@ h4 {
   font-family: var(--display);
   font-weight: 900;
   font-size: 26px;
+  line-height: 1;
   width: 36px;
   height: 36px;
   display: grid;
   place-items: center;
+  /* Titillium sits low in its line box; lift the digit to the optical centre */
+  padding-bottom: 2px;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
   border-radius: 8px;
   background: var(--white);
   color: var(--ink);
