@@ -2153,6 +2153,22 @@ h4 {
   font-size: 0.88rem;
   color: var(--ink-2);
 }
+.pit__link {
+  align-self: flex-start;
+  margin: 0.25rem 0 0.9rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pit__link:hover,
+.pit__link:focus-visible {
+  text-decoration-thickness: 2px;
+}
 .pit__date {
   margin-top: auto;
   font-family: var(--mono);

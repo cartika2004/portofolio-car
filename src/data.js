@@ -104,8 +104,17 @@ export const builds = [
   },
 ]
 
-/** Smaller projects shown in a grid under the main builds. */
+/** Smaller projects shown in a grid under the main builds. `href` adds a link to a write-up. */
 export const moreProjects = [
+  {
+    title: 'ITGC Review & Remediation · LazuLab',
+    date: 'Nov 2026',
+    tag: 'IT audit · governance',
+    img: '/projects/itgc-case-study.jpg',
+    desc: 'Tested 18 IT General Controls on LazuLab’s production platform against COBIT 2019 and ISO 27001, found 8 gaps (2 high-risk), and shipped the fixes in a day: 2FA, an audit trail, security headers and tests that gate every deploy.',
+    href: '/projects/itgc-case-study.pdf',
+    linkLabel: 'Read the case study (PDF)',
+  },
   {
     title: 'PLC Garage Door System',
     date: 'Jun 2024',

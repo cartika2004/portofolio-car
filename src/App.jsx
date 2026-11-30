@@ -560,6 +560,11 @@ function Builds() {
                 <span className="pit__tag">{m.tag}</span>
                 <h4>{m.title}</h4>
                 <p>{m.desc}</p>
+                {m.href ? (
+                  <a className="pit__link" href={m.href} target="_blank" rel="noopener">
+                    {m.linkLabel ?? 'Read more'} ↗
+                  </a>
+                ) : null}
                 <span className="pit__date">{m.date}</span>
               </div>
             </article>
