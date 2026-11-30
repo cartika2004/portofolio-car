@@ -415,19 +415,38 @@ export const HOTSPOTS = [
 
 function Hotspot({ spot, active, setActive, visible }) {
   const on = active === spot.id
+  const card = useRef()
+
+  // Keep the open card inside the viewport (matters on phones, where 230px cards hit the edge).
+  useEffect(() => {
+    const el = card.current
+    if (!el) return
+    el.style.setProperty('--dx', '0px')
+    if (!on) return
+    const r = el.getBoundingClientRect()
+    const m = 12
+    const vw = window.innerWidth
+    let dx = 0
+    if (r.left < m) dx = m - r.left
+    else if (r.right > vw - m) dx = vw - m - r.right
+    el.style.setProperty('--dx', `${dx}px`)
+  }, [on])
+
   return (
     <Html position={spot.pos} center zIndexRange={[30, 0]} style={{ pointerEvents: 'none' }}>
       <button
         type="button"
         className={`hotspot ${on ? 'is-on' : ''} ${visible ? '' : 'is-hidden'}`}
         tabIndex={visible ? 0 : -1}
-        onPointerEnter={() => setActive(spot.id)}
-        onPointerLeave={() => setActive((a) => (a === spot.id ? null : a))}
+        // hover only for a real mouse; on touch, pointerenter + click would open and instantly close
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(spot.id)}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && setActive((a) => (a === spot.id ? null : a))}
         onClick={() => setActive((a) => (a === spot.id ? null : spot.id))}
         aria-label={spot.title}
+        aria-expanded={on}
       >
         <span className="hotspot__dot" />
-        <span className="hotspot__card">
+        <span className="hotspot__card" ref={card}>
           <b>{spot.title}</b>
           <span>{spot.text}</span>
         </span>
@@ -574,6 +593,21 @@ export default function CarScene({ progress }) {
   const fallback = useRef({ current: 0 }).current
   const prog = progress || fallback
   const speedRef = useRef(0)
+
+  // Tap/click anywhere outside a hotspot closes the open card (touch has no "mouse leave").
+  useEffect(() => {
+    if (!active) return
+    const close = (e) => {
+      if (!e.target.closest?.('.hotspot')) setActive(null)
+    }
+    document.addEventListener('pointerdown', close)
+    return () => document.removeEventListener('pointerdown', close)
+  }, [active])
+
+  // Hotspots fade out once you scroll; don't leave a card open behind them.
+  useEffect(() => {
+    if (!spots) setActive(null)
+  }, [spots])
 
   return (
     <Canvas dpr={[1, 2]} camera={{ fov: 30, position: [5, 3.3, 8.3] }} gl={{ antialias: true, alpha: true }} shadows>

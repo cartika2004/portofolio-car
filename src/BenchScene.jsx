@@ -355,6 +355,8 @@ function BlinkLed({ position, color = '#7df9c1', speed = 2.2, offset = 0 }) {
   )
 }
 
+const pointerTypeOf = (e) => e.nativeEvent?.pointerType || e.pointerType || 'mouse'
+
 /** Wraps a board: hover lift + floating info label. */
 function Part({ id, position, rotation = [0, 0, 0], label, detail, active, setActive, children, wide, card }) {
   const group = useRef()
@@ -370,12 +372,22 @@ function Part({ id, position, rotation = [0, 0, 0], label, detail, active, setAc
       rotation={rotation}
       onPointerOver={(e) => {
         e.stopPropagation()
+        if (pointerTypeOf(e) !== 'mouse') return
         setActive(id)
         document.body.style.cursor = 'pointer'
       }}
-      onPointerOut={() => {
+      onPointerOut={(e) => {
+        if (pointerTypeOf(e) !== 'mouse') return
         setActive((a) => (a === id ? null : a))
         document.body.style.cursor = ''
+      }}
+      onClick={(e) => {
+        // touch: tap a board to open its label, tap it again (or anywhere else) to close.
+        // ignore taps that were really a drag-to-rotate
+        e.stopPropagation()
+        if (e.delta > 8) return
+        if (pointerTypeOf(e) === 'mouse') setActive(id)
+        else setActive((a) => (a === id ? null : id))
       }}
     >
       {children}
@@ -672,7 +684,13 @@ function Rig({ onActive }) {
   const shared = { active, setActive }
 
   return (
-    <group ref={root} position={[0, -1.1, 0]}>
+    <group
+      ref={root}
+      position={[0, -1.1, 0]}
+      // tapping the desk or empty space closes an open label
+      onClick={(e) => e.delta <= 8 && setActive(null)}
+      onPointerMissed={() => setActive(null)}
+    >
       {/* the desk is a PCB */}
       <mesh position={[0, -0.09, 0]}>
         <boxGeometry args={[15, 0.18, 9.6]} />
@@ -771,7 +789,15 @@ function CameraFit() {
 }
 
 export default function BenchScene({ onActive, active: running = true }) {
-  const [finePointer] = useState(() => window.matchMedia('(pointer: fine)').matches)
+  const [coarse] = useState(() => window.matchMedia('(pointer: coarse)').matches)
+  const controls = useRef()
+
+  // OrbitControls sets touch-action:none, which would trap page scrolling on phones.
+  // pan-y keeps vertical swipes scrolling the page; horizontal swipes rotate the bench.
+  useEffect(() => {
+    const el = controls.current?.domElement
+    if (coarse && el) el.style.touchAction = 'pan-y'
+  })
 
   return (
     <Canvas
@@ -787,18 +813,18 @@ export default function BenchScene({ onActive, active: running = true }) {
       <CameraFit />
       <Rig onActive={onActive} />
       <ContactShadows position={[0, -1.29, 0]} scale={22} blur={2.6} opacity={0.35} far={4} />
-      {finePointer && (
-        <OrbitControls
-          target={[0, 0.6, 0]}
-          enableZoom={false}
-          enablePan={false}
-          enableDamping
-          minPolarAngle={0.55}
-          maxPolarAngle={1.25}
-          minAzimuthAngle={-0.8}
-          maxAzimuthAngle={0.8}
-        />
-      )}
+      <OrbitControls
+        ref={controls}
+        target={[0, 0.6, 0]}
+        enableZoom={false}
+        enablePan={false}
+        enableDamping
+        rotateSpeed={coarse ? 0.7 : 1}
+        minPolarAngle={0.55}
+        maxPolarAngle={1.25}
+        minAzimuthAngle={-0.8}
+        maxAzimuthAngle={0.8}
+      />
     </Canvas>
   )
 }

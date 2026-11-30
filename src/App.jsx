@@ -496,8 +496,8 @@ function Garage() {
   return (
     <section className="section garage" id="garage">
       <SectionHead n="03" kicker="The garage" title="Every board on this bench is one I have programmed.">
-        ESP32-S3, Arduino Uno, Raspberry Pi and an ultrasonic sensor, wired to the screen. Hover a board to see where I
-        used it.
+        ESP32-S3, Arduino Uno, Raspberry Pi and an ultrasonic sensor, wired to the screen. Hover or tap a board to see
+        where I used it.
       </SectionHead>
       <div className="garage__stage reveal" ref={ref}>
         {seen && (
@@ -505,7 +505,7 @@ function Garage() {
             <BenchScene onActive={onActive} active={visible} />
           </Suspense>
         )}
-        <p className="stage-hint">{part ? <span className="red">● {part}</span> : 'Drag to rotate · hover a board'}</p>
+        <p className="stage-hint">{part ? <span className="red">● {part}</span> : 'Drag to rotate · hover or tap a board'}</p>
       </div>
     </section>
   )

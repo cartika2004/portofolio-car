@@ -491,7 +491,7 @@ h4 {
   left: 50%;
   bottom: 34px;
   width: 230px;
-  transform: translate(-50%, 6px);
+  transform: translate(calc(-50% + var(--dx, 0px)), 6px);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -529,7 +529,24 @@ h4 {
 }
 .hotspot.is-on .hotspot__card {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(calc(-50% + var(--dx, 0px)), 0);
+}
+/* bigger tap target on touch screens, no grey flash */
+.hotspot {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@media (pointer: coarse) {
+  .hotspot {
+    width: 40px;
+    height: 40px;
+  }
+  .hotspot__dot {
+    inset: 13px;
+  }
+  .hotspot__card {
+    bottom: 42px;
+  }
 }
 
 /* Telemetry HUD */
@@ -3057,9 +3074,11 @@ main {
   }
   .intro__opening .hero__lede,
   .intro__opening .hero__tag,
-  .intro .stripes--hero,
-  .hotspot {
+  .intro .stripes--hero {
     display: none;
+  }
+  .hotspot__card {
+    width: min(230px, calc(100vw - 32px));
   }
   .intro__opening .status {
     margin-bottom: 1.1rem;
