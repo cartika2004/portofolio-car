@@ -288,7 +288,7 @@ function Intro() {
 
         <div className="intro__opening" ref={opening}>
           <p className="status">
-            <span className="led" /> Open to work · Full-stack · Front-end · IoT · AI
+            <span className="led" /> Open to work · Front-end · Full-stack · IoT · AI
           </p>
           <h1>
             <span className="hero__first">Cartika</span>
@@ -296,7 +296,7 @@ function Intro() {
           </h1>
           <p className="hero__role">
             <span>
-              Full-Stack Developer <i /> Front-end at heart
+              Front-End Developer <i /> Full-stack capable
             </span>
             <span>
               IoT <i /> AI &amp; automation
@@ -423,8 +423,8 @@ function Profile() {
         <div className="reveal">
           <p>
             I&apos;m a developer from Computer Engineering Technology at IPB University, and I still write code every
-            day. I started on the front end: 15 months as an Application Development Intern at PT Permodalan Nasional
-            Madani, shipping React and Vue features to real users through Sprint Planning and UAT. Today I&apos;m Director of Operations at PT Lazulab Teknologi Digital, and lately I build
+            day. I started on the front end: 16 months as an Application Development Intern at PT Permodalan Nasional
+            Madani, shipping React and Vue features to real users through Sprint Planning and UAT. Today I&apos;m Co-Founder and Operations Director at PT Lazulab Teknologi Digital, and lately I build
             full stack, from the database and API up to the interface.
           </p>
           <p>
@@ -448,7 +448,7 @@ function Profile() {
             </div>
             <div>
               <dt>Looking for</dt>
-              <dd>Full-Stack Developer · Front-end Developer · IoT Engineer</dd>
+              <dd>Front-End Developer · Full-Stack Developer</dd>
             </div>
           </dl>
         </div>
@@ -880,7 +880,7 @@ function Contact() {
           Need someone who can debug the sensor <em>and</em> the API?
         </h2>
         <p className="contact__lede">
-          I&apos;m looking for full-time roles in software engineering, IoT or embedded systems. Jakarta-based, open
+          I&apos;m looking for full-time front-end or full-stack developer roles. Jakarta-based, open
           to hybrid and remote.
         </p>
         <div className="contact__links">

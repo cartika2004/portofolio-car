@@ -16,7 +16,7 @@ export const profile = {
 /** Shown like an F1 timing tower under the hero. */
 export const timing = [
   { pos: 1, label: 'GPA', value: '3.82', note: 'Computer Engineering · IPB University', best: true },
-  { pos: 2, label: 'Enterprise apps', value: '4', note: 'shipped at PT PNM in 15 months' },
+  { pos: 2, label: 'Enterprise apps', value: '4', note: 'worked on at PT PNM in 16 months' },
   { pos: 3, label: 'Sensors', value: '6', note: 'calibrated on one ESP32-S3' },
   { pos: 4, label: 'Research', value: '2', note: 'journal & patent draft' },
 ]
@@ -171,7 +171,7 @@ export const licence = {
 
 export const lazulab = {
   url: 'https://lazulab.com',
-  role: 'Director of Operations',
+  role: 'Co-Founder & Operations Director',
   company: 'PT Lazulab Teknologi Digital',
   tagline: 'Teknologi Digital',
   blurb:
@@ -185,9 +185,9 @@ export const lazulab = {
       stack: ['Next.js', 'React'],
     },
     {
-      name: 'Rumah Makan H. Soni',
+      name: 'Restaurant website',
       type: 'Company profile',
-      img: '/shots/lazulab-hajisoni.jpg',
+      img: '/shots/lazulab-restaurant.jpg',
       stack: ['React', 'Vite', 'Caddy', 'VPS'],
     },
     {
@@ -257,16 +257,16 @@ export const apps = [
 
 export const experience = [
   {
-    role: 'Director of Operations',
+    role: 'Co-Founder & Operations Director',
     org: 'PT Lazulab Teknologi Digital',
-    date: 'Present',
+    date: 'Nov 2026 – Present',
     current: true,
     logo: '/brand/lazulab-mark.png',
     photos: ['/shots/lazulab-site.jpg', '/shots/lazulab-gaung.jpg'],
     points: [
       'Runs operations for a web studio serving growing Indonesian businesses, from first consultation to launch and maintenance',
       'Keeps delivery on track with fixed written quotes, clear scopes and staged client reviews',
-      'Still writes code: the lazulab.com site, Gaung (AI social media scheduler), RM H. Soni and wedding invitation templates',
+      'Still writes code: the lazulab.com site, Gaung (AI social media scheduler), a restaurant website and wedding invitation templates',
     ],
   },
   {
@@ -284,7 +284,7 @@ export const experience = [
   {
     role: 'IoT Development Intern',
     org: 'PT Toyo Sensing Indonesia',
-    date: 'Jan – Jun 2025',
+    date: 'Jan – May 2025',
     photos: ['/photos/toyo-fieldwork.jpg', '/photos/toyo-team.jpg'],
     points: [
       'Applied IoT to water management, hands-on with ESP32-S3 and Arduino',
@@ -312,14 +312,14 @@ export const education = [
 
 export const languages = [
   { title: 'Indonesian', by: 'Native' },
-  { title: 'English', by: 'IELTS 6.0 overall band score, 2025/2026' },
+  { title: 'English', by: 'IELTS 6.0 overall band score, 2025' },
   { title: 'Mandarin', by: 'HSK 3, in progress' },
 ]
 
 export const organizations = [
-  { name: 'Google Developer Group on Campus IPB', role: 'Member · UX & product workshops', date: 'Nov 2024 – present' },
-  { name: 'Toco Ranger Java', role: 'Head of ICT · main admin for LinkedIn & Instagram', date: 'Jan – Jun 2025' },
-  { name: 'Computer Engineering Technology, IPB', role: 'Event Division · seminars & gatherings', date: 'Aug 2024 – Dec 2025' },
+  { name: 'Google Developer Group on Campus IPB', role: 'Member · UX & product workshops', date: 'Nov 2024 – Sep 2026' },
+  { name: 'Toco Ranger Java', role: 'Head of ICT · main admin for LinkedIn & Instagram', date: 'Feb – Jun 2025' },
+  { name: 'Computer Engineering Technology, IPB', role: 'Event Division · seminars & gatherings', date: 'Sep 2023 – Jun 2026' },
 ]
 
 /** Fun-fact "driver's licence" shown when you hover the toy car in the garage. */
